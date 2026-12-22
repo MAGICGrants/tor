@@ -10,9 +10,9 @@
  * [`tor_last_error_message`].
  */
 enum TorBootstrapStatus
-#ifdef __cplusplus
+#if defined(__cplusplus) || __STDC_VERSION__ >= 202311L
   : int32_t
-#endif // __cplusplus
+#endif // defined(__cplusplus) || __STDC_VERSION__ >= 202311L
  {
   /**
    * The client bootstrapped.
@@ -36,7 +36,11 @@ enum TorBootstrapStatus
   TorBootstrapStatus_NullClient = 4,
 };
 #ifndef __cplusplus
+#if __STDC_VERSION__ >= 202311L
+typedef enum TorBootstrapStatus TorBootstrapStatus;
+#else
 typedef int32_t TorBootstrapStatus;
+#endif // __STDC_VERSION__ >= 202311L
 #endif // __cplusplus
 
 typedef struct Tor {
@@ -177,5 +181,5 @@ uint64_t tor_get_nofile_limit(void);
 uint64_t tor_set_nofile_limit(uint64_t limit);
 
 #ifdef __cplusplus
-} // extern "C"
-#endif // __cplusplus
+}  // extern "C"
+#endif  // __cplusplus

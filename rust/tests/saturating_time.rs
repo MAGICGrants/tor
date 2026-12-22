@@ -1,6 +1,7 @@
 //! tor-netdoc reads `SystemTime::min_value()` while parsing every consensus.
-//! Upstream saturating-time 0.5.0 never finishes computing it on Windows,
-//! where `SystemTime` has 100ns resolution, so bootstrap hung forever.
+//! saturating-time before 0.6.0 never finished computing it on Windows, where
+//! `SystemTime` has 100ns resolution, so bootstrap hung forever. This checks
+//! the version Arti uses.
 
 use saturating_time::SaturatingTime;
 use std::sync::mpsc;

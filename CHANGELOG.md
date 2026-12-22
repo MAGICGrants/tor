@@ -18,6 +18,21 @@
 * Bump url to 2.5.9 (RUSTSEC-2026-0592), rustix to 1.1.6
   (RUSTSEC-2026-0486) and secmem-proc to 0.3.9 (RUSTSEC-2026-0591), each
   within its semver range.
+* Bump arti to 2.9.0 and its supporting crates to 0.49.0. Tor's directory
+  authorities lose `bastet` (possible compromise) and gain `sekhmet`, a
+  directory-manager panic on consensus validity times is fixed
+  (TROVE-2026-073), and curve25519-dalek moves to 5.1.0 (RUSTSEC-2026-0620).
+* Bump rusqlite to 0.42.0, whose bundled SQLite 3.54.1 fixes CVE-2026-119375
+  (RUSTSEC-2026-0459): a crafted `-wal` file could make queries return
+  uninitialized memory.
+* Drop the vendored `saturating-time` 0.5.0 fork. Arti now uses 0.6.0, which
+  carries the same Windows clock-resolution fix, and the regression test runs
+  against it.
+* Update every other crate within its semver range, to releases at least a week
+  old. rustls 0.23.49 prefers P-384 over X25519 and P-256 for TLS key exchange,
+  and deprecates its ring provider, which stays in use here.
+* Bump rlimit to 0.12.0, and the build dependency cbindgen to 0.29.4, which no
+  longer depends on the unmaintained atty (RUSTSEC-2024-0375).
 
 ## 0.2.0
 

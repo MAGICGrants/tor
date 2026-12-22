@@ -81,6 +81,10 @@ impl ClientRuntime {
 ///
 /// Arti's rustls runtime panics unless a process-wide rustls crypto provider
 /// is installed, so ring is installed first.
+// rustls 0.23.48 deprecated its ring provider for having no post-quantum key
+// exchange, not for a fault. The alternative, aws-lc-rs, adds a CMake and C
+// build (see Cargo.toml).
+#[allow(deprecated)]
 fn current_arti_runtime() -> io::Result<TokioRustlsRuntime> {
     // This fails only when a provider is already installed.
     let _ = rustls::crypto::ring::default_provider().install_default();

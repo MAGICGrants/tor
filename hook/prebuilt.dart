@@ -40,7 +40,7 @@ const _sourceFiles = [
 ];
 
 /// Native source trees whose entries are tracked recursively.
-const _sourceDirectories = ['rust/src/', 'rust/patches/'];
+const _sourceDirectories = ['rust/src/'];
 
 /// Native inputs to track for Flutter's hook cache.
 ///
@@ -91,16 +91,9 @@ Future<List<Uri>> _sourceEntries(Directory directory) async => [
     ],
 ];
 
-/// Whether [entry] is hidden, such as .DS_Store, or Cargo output left by
-/// building a vendored crate on its own: its `target` directory, or its
-/// lockfile, which Cargo ignores for dependencies.
-bool _isSkipped(FileSystemEntity entry) {
-  final name = entry.uri.pathSegments.lastWhere((s) => s.isNotEmpty);
-  if (name.startsWith('.') || name == 'Cargo.lock') return true;
-  return entry is Directory &&
-      name == 'target' &&
-      File.fromUri(entry.parent.uri.resolve('Cargo.toml')).existsSync();
-}
+/// Whether [entry] is hidden, such as .DS_Store.
+bool _isSkipped(FileSystemEntity entry) =>
+    entry.uri.pathSegments.lastWhere((s) => s.isNotEmpty).startsWith('.');
 
 /// [bytes] with each CRLF replaced by LF.
 List<int> _lfLineEndings(List<int> bytes) {
