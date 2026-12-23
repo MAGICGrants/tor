@@ -31,6 +31,8 @@
 * Update every other crate within its semver range, to releases at least a week
   old. rustls 0.23.49 prefers P-384 over X25519 and P-256 for TLS key exchange,
   and deprecates its ring provider, which stays in use here.
+* Hold libc below 0.2.190, which no longer builds for iOS with Arti's sysinfo and
+  rand_jitter.
 * Bump rlimit to 0.12.0, and the build dependency cbindgen to 0.29.4, which no
   longer depends on the unmaintained atty (RUSTSEC-2024-0375).
 

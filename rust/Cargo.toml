@@ -30,7 +30,9 @@ rlimit = "0.12.0"
 anyhow = "1.0.79"
 
 [target.'cfg(unix)'.dependencies]
-libc = "0.2"
+# Below 0.2.190, which drops iOS symbols that Arti's sysinfo 0.38 and
+# rand_jitter 0.6 use. It also holds back getrandom, mio and socket2.
+libc = ">=0.2.183, <0.2.190"
 
 [build-dependencies]
 cbindgen = "= 0.29.4"
